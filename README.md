@@ -111,7 +111,8 @@ Reload Obsidian with `Cmd+R`. Open the dev console with `Cmd+Option+I` to see `[
 2. Update `versions.json` with the new version → minimum Obsidian version mapping
 3. Commit and tag: `git tag <version>` (e.g. `1.0.3`)
 4. Push: `git push origin main --tags`
-5. CI validates, builds, attests, and creates the GitHub Release automatically
+5. CI validates versions (including `versions.json` ↔ `manifest.json` compatibility), builds, attests, and creates the GitHub Release automatically
+6. Releases are immutable: if a release for that tag already exists, the workflow fails and you must bump to a new version
 
 ## Supply chain security
 

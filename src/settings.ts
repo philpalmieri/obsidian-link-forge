@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS: LinkForgeSettings = {
 	shortenLinksAfterCreation: true,
 };
 
+type SettingDefinitions = ReturnType<NonNullable<PluginSettingTab['getSettingDefinitions']>>;
+
 export class LinkForgeSettingTab extends PluginSettingTab {
 	plugin: LinkForgePlugin;
 
@@ -21,9 +23,20 @@ export class LinkForgeSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
-	display(): void {
-		const { containerEl } = this;
+	getSettingDefinitions(): SettingDefinitions {
+		return [{
+			type: 'render',
+			render: (containerEl: HTMLElement) => {
+				this.renderSettings(containerEl);
+			},
+		}];
+	}
 
+	display(): void {
+		this.renderSettings(this.containerEl);
+	}
+
+	private renderSettings(containerEl: HTMLElement): void {
 		containerEl.empty();
 
 		new Setting(containerEl)
@@ -40,7 +53,7 @@ export class LinkForgeSettingTab extends PluginSettingTab {
 			.setName('Watched folders')
 			.setDesc('Only auto-create files for links targeting these folders (comma-separated). Leave empty to watch all folders.')
 			.addText(text => text
-				.setPlaceholder('e.g. People/, Projects/')
+				.setPlaceholder('E.g. People/, projects/')
 				.setValue(this.plugin.settings.watchedFolders.join(', '))
 				.onChange(async (value) => {
 					this.plugin.settings.watchedFolders = value
@@ -57,7 +70,7 @@ export class LinkForgeSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName('Shorten links after creation')
-			.setDesc('Rewrite full-path wikilinks to shortest unique name after the file is created (e.g. [[People/Name]] → [[Name]]).')
+			.setDesc('Rewrite full-path wikilinks to shortest unique name after the file is created (e.g. [[people/name]] → [[name]]).')
 			.addToggle(toggle => toggle
 				.setValue(this.plugin.settings.shortenLinksAfterCreation)
 				.onChange(async (value) => {

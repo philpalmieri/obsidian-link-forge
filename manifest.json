@@ -1,8 +1,8 @@
 {
 	"id": "link-forge",
 	"name": "Link Forge",
-	"version": "1.0.4",
-	"minAppVersion": "1.0.0",
+	"version": "1.0.5",
+	"minAppVersion": "1.4.0",
 	"description": "Auto-creates linked files when they don't exist, in real-time.",
 	"author": "Phil Palmieri",
 	"authorUrl": "https://github.com/philpalmieri",
